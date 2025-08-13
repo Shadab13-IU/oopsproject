@@ -1,0 +1,81 @@
+#include<iostream>
+#include<string>
+#include<cstdlib>
+using namespace std;
+class Bank{
+	string name;
+	string branch;
+	public:
+	Bank(string n,string b){
+		name=n;
+		branch=b;
+	}
+	string getname(){
+		return (*this).name;
+	}
+	string getbranch(){
+		return (*this).branch;
+	}
+};
+class AccountHolder{
+	int pin;
+	string name;
+	public:
+	AccountHolder(int n,string b){
+		pin=n;
+		name=b;
+	}
+	int getpin(){
+		return (*this).pin;
+	}
+	string getname(){
+		return (*this).name;
+	}
+	int canWithdraw(int pin,int amount);
+	int canCheckAmount(int pin);
+	void canexit();
+	void canGotoPreviousScreen();
+};
+class Account{
+	AccountHolder* ah;
+	int amount;
+	Bank* bank;
+	public:
+	Account(){}
+	Account(AccountHolder* ha,int amt,Bank* bn){
+		ah=ha;
+		amount=amt;
+		bank=bn;
+	}
+	AccountHolder* getah(){
+		return ah;
+	}
+	int getamt(){
+		return amount;
+	}
+	Bank* getBankname(){
+		return bank;
+	}
+};
+class Screens{
+	public:
+	int pin;
+	int welcomeScreen(){
+		system("clear");
+		cout<<"Welcome to PNB\n";
+		cin>>pin;
+		return pin;
+	}
+};
+int main(){
+	Screens sc;
+	int pin=sc.welcomeScreen();
+	Account* data[5];
+	data[0]=new Account(new AccountHolder(1,"one"),2000,new Bank("ui","Lucknow"));
+	data[1]=new Account(new AccountHolder(2,"two"),3000,new Bank("gi","sultanpur"));
+	data[2]=new Account(new AccountHolder(3,"three"),4000,new Bank("li","Raebarelli"));
+	data[3]=new Account(new AccountHolder(4,"four"),5000,new Bank("fi","faizabaad"));
+	data[4]=new Account(new AccountHolder(5,"five"),6000,new Bank("bi","barabanki"));
+	cout<<data[0]->getBankname()->getname()<<endl;
+	return 0;
+}
